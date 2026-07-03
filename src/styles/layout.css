@@ -1,0 +1,142 @@
+/* ============================================
+   Layout Styles - Spaciq Interiors
+   Page wrapper, page headers, content sections,
+   and WhatsApp floating button.
+   ============================================ */
+
+/* ------- Main Content ------- */
+.main-content {
+  min-height: calc(100vh - var(--header-height));
+}
+
+/* ------- Page Header (inner pages) ------- */
+.page-header {
+  background-color: var(--color-primary);
+  padding: 56px 0;
+  text-align: center;
+}
+
+.page-header h1 {
+  color: var(--color-white);
+  margin-bottom: 16px;
+}
+
+.page-header p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 17px;
+  max-width: 540px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+@media (min-width: 768px) {
+  .page-header {
+    padding: 80px 0;
+  }
+
+  .page-header p {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-header {
+    padding: 100px 0;
+  }
+}
+
+/* ------- Content Section (Privacy / Terms) ------- */
+.content-section {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.content-section article {
+  margin-bottom: 40px;
+}
+
+.content-section article:last-child {
+  margin-bottom: 0;
+}
+
+.content-section h2 {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+}
+
+.content-section p {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.content-section a {
+  color: var(--color-secondary);
+  font-weight: 500;
+}
+
+.content-section a:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+  .content-section h2 {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+  }
+
+  .content-section p {
+    font-size: 16px;
+  }
+
+  .content-section article {
+    margin-bottom: 48px;
+  }
+}
+
+/* ------- Alternate Background Section ------- */
+.section-alt {
+  background-color: var(--color-bg-alt);
+}
+
+/* ------- WhatsApp Floating Button ------- */
+.whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 900;
+  width: 56px;
+  height: 56px;
+  background-color: #25d366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.25);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 28px rgba(37, 211, 102, 0.35);
+  color: var(--color-white);
+}
+
+.whatsapp-float svg {
+  width: 28px;
+  height: 28px;
+  fill: var(--color-white);
+}
+
+@media (min-width: 768px) {
+  .whatsapp-float {
+    bottom: 32px;
+    right: 32px;
+    width: 60px;
+    height: 60px;
+  }
+
+  .whatsapp-float svg {
+    width: 30px;
+    height: 30px;
+  }
+}

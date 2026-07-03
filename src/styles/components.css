@@ -1,0 +1,490 @@
+/* ============================================
+   Component Styles - Spaciq Interiors
+   Premium cards with soft shadows, rounded
+   corners, and subtle hover animations.
+   No heavy borders. Clean and spacious.
+   ============================================ */
+
+/* =====================
+   SERVICE CARD
+   ===================== */
+.service-card {
+  background-color: var(--color-white);
+  padding: 32px 28px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.service-card h3 {
+  margin-bottom: 10px;
+  color: var(--color-primary);
+}
+
+.service-card p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+}
+
+/* =====================
+   PRICING CARD
+   ===================== */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pricing-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.pricing-card {
+  background-color: var(--color-white);
+  border-radius: var(--radius);
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+  position: relative;
+}
+
+.pricing-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Featured pricing card — subtle teal accent */
+.pricing-card.featured {
+  box-shadow: 0 0 0 2px var(--color-secondary), var(--shadow-card);
+}
+
+.pricing-card.featured:hover {
+  box-shadow: 0 0 0 2px var(--color-secondary), var(--shadow-card-hover);
+}
+
+.pricing-card.featured::before {
+  content: "Popular";
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--color-secondary);
+  color: var(--color-white);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 18px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+}
+
+.pricing-card h2 {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+
+.pricing-card .price {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  margin-bottom: 28px;
+  display: block;
+}
+
+.pricing-card ul {
+  text-align: left;
+  margin-bottom: 32px;
+}
+
+.pricing-card li {
+  padding: 10px 0;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-bg-alt);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pricing-card li:last-child {
+  border-bottom: none;
+}
+
+.pricing-card li::before {
+  content: "✓";
+  color: var(--color-secondary);
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.pricing-card .btn {
+  width: 100%;
+}
+
+/* ------- Pricing Disclaimer ------- */
+.pricing-disclaimer {
+  text-align: center;
+  padding-top: 0;
+}
+
+.pricing-disclaimer p {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* =====================
+   STEP CARD
+   ===================== */
+.steps-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .steps-list {
+    gap: 24px;
+  }
+}
+
+.step-card {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 28px;
+  background-color: var(--color-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.step-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.step-number {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.step-content h2 {
+  font-size: 1.125rem;
+  margin-bottom: 8px;
+}
+
+.step-content p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 768px) {
+  .step-card {
+    padding: 32px;
+  }
+
+  .step-number {
+    width: 52px;
+    height: 52px;
+    font-size: 18px;
+  }
+
+  .step-content h2 {
+    font-size: 1.25rem;
+  }
+
+  .step-content p {
+    font-size: 15px;
+  }
+}
+
+/* =====================
+   PROJECT CARD
+   ===================== */
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .project-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.project-card {
+  background-color: var(--color-white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Image area with subtle zoom on hover */
+.project-image-placeholder {
+  width: 100%;
+  height: 210px;
+  background: linear-gradient(145deg, #eef1f5 0%, #e2e7ed 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  overflow: hidden;
+  transition: transform var(--transition);
+}
+
+.project-card:hover .project-image-placeholder {
+  transform: scale(1.03);
+}
+
+.project-card h3 {
+  padding: 20px 20px 4px;
+  font-size: 1rem;
+}
+
+.project-card p {
+  padding: 0 20px 20px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .project-image-placeholder {
+    height: 230px;
+  }
+
+  .project-card h3 {
+    padding: 24px 24px 6px;
+  }
+
+  .project-card p {
+    padding: 0 24px 24px;
+  }
+}
+
+/* =====================
+   CONTACT FORM
+   ===================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+}
+
+@media (min-width: 768px) {
+  .contact-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+}
+
+.contact-form {
+  background-color: var(--color-bg-alt);
+  padding: 32px 24px;
+  border-radius: var(--radius);
+}
+
+.contact-form .btn {
+  width: 100%;
+  margin-top: 8px;
+}
+
+@media (min-width: 768px) {
+  .contact-form {
+    padding: 40px 36px;
+  }
+}
+
+/* ------- Thank You State ------- */
+.thank-you {
+  text-align: center;
+  padding: 48px 20px;
+}
+
+.thank-you h2 {
+  color: var(--color-secondary);
+  margin-bottom: 12px;
+}
+
+/* ------- Contact Details ------- */
+.contact-details h2 {
+  margin-bottom: 28px;
+}
+
+.contact-details ul {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-details li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--color-text-secondary);
+}
+
+.contact-details li strong {
+  color: var(--color-primary);
+  min-width: 80px;
+  font-weight: 600;
+}
+
+.contact-details a {
+  color: var(--color-secondary);
+  font-weight: 500;
+}
+
+.contact-details a:hover {
+  text-decoration: underline;
+}
+
+/* =====================
+   VALUES GRID (About)
+   ===================== */
+.values-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .values-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+}
+
+.value-card {
+  background-color: var(--color-white);
+  padding: 32px 28px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.value-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.value-card h3 {
+  margin-bottom: 10px;
+  color: var(--color-primary);
+}
+
+.value-card p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+}
+
+/* =====================
+   TESTIMONIAL CARD
+   ===================== */
+.testimonial-card {
+  background-color: var(--color-white);
+  padding: 32px 28px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.testimonial-card blockquote {
+  font-size: 15px;
+  font-style: italic;
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+  margin-bottom: 20px;
+}
+
+.testimonial-card .author {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.testimonial-card .location {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* =====================
+   AREAS TAG LIST
+   ===================== */
+.areas-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.area-tag {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: var(--color-bg-alt);
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 24px;
+  transition: background-color var(--transition), color var(--transition),
+    transform var(--transition);
+}
+
+.area-tag:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  transform: translateY(-2px);
+}

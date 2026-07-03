@@ -1,0 +1,95 @@
+/* ============================================
+   Footer Styles - Spaciq Interiors
+   Dark background. Grid columns. Clean links.
+   Professional, structured feel.
+   ============================================ */
+
+/* ------- Footer Base ------- */
+.footer {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  padding: 72px 0 32px;
+}
+
+/* ------- Footer Grid ------- */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+@media (min-width: 768px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 56px;
+  }
+}
+
+/* ------- Footer Sections ------- */
+.footer-section h3 {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 20px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.footer-section p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.8;
+}
+
+.footer-section ul {
+  list-style: none;
+}
+
+.footer-section li {
+  margin-bottom: 10px;
+}
+
+/* ------- Footer Links ------- */
+.footer-section a {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  transition: color var(--transition);
+  display: inline-block;
+}
+
+.footer-section a:hover {
+  color: var(--color-white);
+}
+
+/* ------- Footer Bottom ------- */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  text-align: center;
+}
+
+.footer-bottom p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.35);
+  line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
