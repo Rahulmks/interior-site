@@ -14,36 +14,11 @@ interface Step {
 }
 
 const steps: Step[] = [
-  {
-    step: 1,
-    title: "Book a Consultation",
-    description:
-      "Get in touch with us for a free consultation. We discuss your requirements, budget, and timeline.",
-  },
-  {
-    step: 2,
-    title: "Design & Planning",
-    description:
-      "Our designers create detailed 3D layouts and material selections tailored to your space.",
-  },
-  {
-    step: 3,
-    title: "Quotation & Approval",
-    description:
-      "Receive a transparent quotation. Once approved, we begin production and procurement.",
-  },
-  {
-    step: 4,
-    title: "Execution & Installation",
-    description:
-      "Our skilled team handles everything — from manufacturing to on-site installation.",
-  },
-  {
-    step: 5,
-    title: "Final Walkthrough & Handover",
-    description:
-      "We do a thorough quality check and hand over your beautifully designed space.",
-  },
+  { step: 1, title: "Consultation", description: "Understanding your space, requirements, lifestyle, and budget." },
+  { step: 2, title: "Design & Planning", description: "Layouts and concepts are developed around your needs and how you use your space." },
+  { step: 3, title: "Quotation & Material Selection", description: "Finalizing the design, materials, scope, timeline, and budget before execution begins." },
+  { step: 4, title: "Execution & Installation", description: "Bringing the design to life with careful attention to quality and craftsmanship." },
+  { step: 5, title: "Handover", description: "Final inspections, finishing touches, and delivering a space ready to be enjoyed." },
 ];
 
 const HowItWorks: React.FC = () => {

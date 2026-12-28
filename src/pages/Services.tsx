@@ -12,31 +12,11 @@ interface Service {
 }
 
 const services: Service[] = [
-  {
-    title: "Full Home Interiors",
-    description:
-      "End-to-end interior design for your entire home — living room, bedroom, kitchen, and more.",
-  },
-  {
-    title: "Modular Kitchen",
-    description:
-      "Custom modular kitchens designed for efficiency, style, and durability.",
-  },
-  {
-    title: "Wardrobes",
-    description:
-      "Sliding, hinged, and walk-in wardrobe solutions tailored to your space.",
-  },
-  {
-    title: "Living Room Interiors",
-    description:
-      "TV units, sofa arrangements, false ceilings, and accent walls for your living area.",
-  },
-  {
-    title: "Bedroom Interiors",
-    description:
-      "Cozy and functional bedroom designs with custom storage and lighting.",
-  },
+  { title: "Full Home Interiors", description: "Complete end-to-end interior solutions designed to bring every room in your home together beautifully and functionally." },
+  { title: "Modular Kitchens", description: "Custom kitchens thoughtfully designed for efficiency, organization, and everyday living." },
+  { title: "Wardrobes", description: "Sliding, hinged, and walk-in wardrobe solutions tailored to your storage needs and style preferences." },
+  { title: "Living Room Interiors", description: "TV units, feature walls, false ceilings, and thoughtfully designed spaces for gathering and relaxation." },
+  { title: "Office Interiors", description: "Functional and inspiring workspaces designed to support productivity, collaboration, and growth." },
 ];
 
 const Services: React.FC = () => {
@@ -55,8 +35,8 @@ const Services: React.FC = () => {
         <div className="container">
           <h1>Our Services</h1>
           <p>
-            Comprehensive interior design solutions for every room in your
-            home.
+            Comprehensive interior design solutions tailored to your needs,
+            lifestyle, and budget.
           </p>
         </div>
       </header>

@@ -37,7 +37,7 @@ const Projects: React.FC = () => {
       {/* Page Header */}
       <header className="page-header">
         <div className="container">
-          <h1>Our Projects</h1>
+          <h1>Our Work</h1>
           <p>
             A showcase of our recently completed interior design projects.
           </p>

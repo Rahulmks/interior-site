@@ -31,13 +31,15 @@ const About: React.FC = () => {
         <div className="container">
           <div className="content-section">
             <article>
-              <h2>Our Story</h2>
+              <h2>Your Space, Your Way</h2>
               <p>
-                {siteConfig.businessName} was founded with a simple mission —
-                to make premium interior design accessible to homeowners
-                across Chennai's OMR corridor. We combine modern aesthetics
-                with functional design to create spaces that truly feel like
-                home.
+                At {siteConfig.businessName}, we believe every space has the
+                potential to enrich the way you live and work. By combining
+                thoughtful design, quality craftsmanship, and sustainable
+                practices, we create interiors that are functional, timeless,
+                and uniquely yours. Every detail is carefully considered to
+                transform your vision into a space you'll love for years to
+                come.
               </p>
             </article>
           </div>

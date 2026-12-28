@@ -12,11 +12,11 @@ import "../styles/home.css";
 
 // Service items for the overview grid
 const services = [
-  { title: "Full Home Interiors", description: "Complete end-to-end design for every room in your home." },
-  { title: "Modular Kitchen", description: "Custom modular kitchens built for efficiency and style." },
-  { title: "Wardrobes", description: "Sliding, hinged, and walk-in wardrobe solutions." },
-  { title: "Living Room Interiors", description: "TV units, false ceilings, and accent walls." },
-  { title: "Bedroom Interiors", description: "Cozy, functional designs with smart storage." },
+  { title: "Full Home Interiors", description: "Complete end-to-end interior solutions designed to bring every room in your home together beautifully and functionally." },
+  { title: "Modular Kitchens", description: "Custom kitchens thoughtfully designed for efficiency, organization, and everyday living." },
+  { title: "Wardrobes", description: "Sliding, hinged, and walk-in wardrobe solutions tailored to your storage needs and style preferences." },
+  { title: "Living Room Interiors", description: "TV units, feature walls, false ceilings, and thoughtfully designed spaces for gathering and relaxation." },
+  { title: "Office Interiors", description: "Functional and inspiring workspaces designed to support productivity, collaboration, and growth." },
 ];
 
 const Home: React.FC = () => {
@@ -34,18 +34,18 @@ const Home: React.FC = () => {
       <section className="hero-section">
         <div className="container">
           <div className="hero-content">
-            <h1>Transform Your Home with {siteConfig.businessName}</h1>
+            <h1>Transform Your Space with {siteConfig.businessName}</h1>
             <p>
-              Premium interior design for homes and offices across Chennai's
-              OMR corridor. From concept to completion, we bring your vision
-              to life.
+              Creating beautiful and functional interiors for homes, offices,
+              and commercial spaces across Chennai's OMR corridor, thoughtfully
+              designed around your needs and lifestyle.
             </p>
             <div className="hero-actions">
               <Link to="/contact" className="btn btn-primary btn-lg">
                 Get Free Consultation
               </Link>
               <Link to="/projects" className="btn btn-outline-white btn-lg">
-                View Projects
+                View Our Work
               </Link>
             </div>
           </div>
@@ -58,8 +58,8 @@ const Home: React.FC = () => {
           <div className="section-header">
             <h2>Our Services</h2>
             <p>
-              Comprehensive interior design solutions tailored to your needs
-              and budget.
+              Comprehensive interior design solutions tailored to your needs,
+              lifestyle, and budget.
             </p>
           </div>
           <div className="services-grid">
