@@ -19,6 +19,19 @@ const services = [
   { title: "Office Interiors", description: "Functional and inspiring workspaces designed to support productivity, collaboration, and growth." },
 ];
 
+// Mouse position (-0.5 to 0.5) drives the hero's 3D tilt
+function tilt(e: React.PointerEvent<HTMLElement>) {
+  if (e.pointerType !== "mouse") return;
+  const box = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--mx", String((e.clientX - box.left) / box.width - 0.5));
+  e.currentTarget.style.setProperty("--my", String((e.clientY - box.top) / box.height - 0.5));
+}
+
+function resetTilt(e: React.PointerEvent<HTMLElement>) {
+  e.currentTarget.style.removeProperty("--mx");
+  e.currentTarget.style.removeProperty("--my");
+}
+
 const Home: React.FC = () => {
   return (
     <>
@@ -31,16 +44,12 @@ const Home: React.FC = () => {
       </Helmet>
 
       {/* Hero Section */}
-      <section className="hero-section">
-        <picture className="hero-image">
-          <source media="(max-width: 767px)" srcSet="/portfolio/media-wall.jpg" />
-          <img
-            src="/portfolio/media-wall.jpg"
-            alt="Contemporary media wall with fluted wood panelling, illuminated shelving and marble finishes"
-            fetchPriority="high"
-          />
-        </picture>
-        <div className="container">
+      <section
+        className="hero-section"
+        onPointerMove={tilt}
+        onPointerLeave={resetTilt}
+      >
+        <div className="container hero-grid">
           <div className="hero-content">
             <h1>Transform Your Space with {siteConfig.businessName}</h1>
             <p>
@@ -56,6 +65,17 @@ const Home: React.FC = () => {
                 View Our Work
               </Link>
             </div>
+          </div>
+          <div className="hero-stage">
+            <figure className="hero-frame">
+              <img
+                src="/portfolio/media-wall.jpg"
+                alt="Contemporary media wall with fluted wood panelling, illuminated shelving and marble finishes"
+                width="738"
+                height="1255"
+                fetchPriority="high"
+              />
+            </figure>
           </div>
         </div>
       </section>

@@ -155,10 +155,6 @@
   }
 }
 
-.hero-section {
-  min-height: min(80vh, 850px);
-}
-
 .hero-content h1 {
   overflow-wrap: anywhere;
 }
@@ -168,11 +164,6 @@
 }
 
 @media (max-width: 767px) {
-  .hero-section {
-    min-height: 0;
-    padding-block: clamp(32px, 7vw, 56px) 72px;
-  }
-
   .hero-actions {
     align-items: stretch;
     max-width: 320px;
@@ -197,10 +188,6 @@
     flex-direction: row;
     flex-wrap: wrap;
     max-width: none;
-  }
-
-  .hero-section {
-    padding-block: 24px 40px;
   }
 }
 
