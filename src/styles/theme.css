@@ -1,0 +1,62 @@
+/* Shared Spaciq theme: the home hero's look, applied across all pages. */
+:root {
+  --color-gold: #c3a36b;
+  --color-ivory: #f7f3eb;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+h3 {
+  font-size: 1.4rem;
+}
+
+.header {
+  background-color: rgba(251, 249, 244, 0.97);
+}
+
+/* Inner page headers: teal wall with the thin gold frame */
+.page-header {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(circle at 75% 40%, #1d504c, var(--color-primary) 65%);
+}
+
+.page-header::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(195, 163, 107, 0.55);
+  pointer-events: none;
+}
+
+.page-header h1 {
+  color: var(--color-ivory);
+  font-size: clamp(2.4rem, 1.6rem + 3vw, 4rem);
+}
+
+.page-header p {
+  color: rgba(247, 243, 235, 0.86);
+}
+
+.cta-section h2,
+.footer h3 {
+  color: var(--color-ivory);
+}
+
+.cta-section .btn {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-primary);
+}
+
+.cta-section .btn:hover {
+  background: var(--color-ivory);
+  border-color: var(--color-ivory);
+}
