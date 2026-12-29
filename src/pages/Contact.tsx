@@ -8,35 +8,51 @@ import React, { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { siteConfig } from "../constants/siteConfig";
 
-// TypeScript types for form state
 interface ContactFormData {
-  name: string;
-  phone: string;
+  name: string
+  email: string
+  phone: string
+  service: string
+  budget: string
+  message: string
 }
 
 const initialFormData: ContactFormData = {
-  name: "",
-  phone: "",
-};
+  name: "", email: "", phone: "", service: "", budget: "", message: "",
+}
 
 const Contact: React.FC = () => {
-  const [formData, setFormData] = useState<ContactFormData>(initialFormData);
-  const [submitted, setSubmitted] = useState<boolean>(false);
+  const [formData, setFormData] = useState<ContactFormData>(initialFormData)
+  const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState("")
 
-  // Handle input change with typed event
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target
+    setFormData((prev) => ({ ...prev, [name]: value }))
+  }
 
-  // Handle form submission
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
-    e.preventDefault();
-    // TODO: Integrate with backend or email service
-    console.log("Form submitted:", formData);
-    setSubmitted(true);
-    setFormData(initialFormData);
-  };
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    if (sending) return
+    setError("")
+    setSending(true)
+    try {
+      const response = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      })
+      const result = await response.json()
+      if (!response.ok || result.success !== true) throw new Error("Submission failed")
+      setFormData(initialFormData)
+      setSubmitted(true)
+    } catch {
+      setError("We couldn't send your enquiry. Please check your details and try again, or contact us by email.")
+    } finally {
+      setSending(false)
+    }
+  }
 
   return (
     <>
@@ -66,7 +82,7 @@ const Contact: React.FC = () => {
             {/* Contact Form */}
             <div>
               {submitted ? (
-                <article className="thank-you">
+                <article className="thank-you" role="status">
                   <h2>Thank You!</h2>
                   <p>
                     We've received your details and will get back to you
@@ -84,6 +100,7 @@ const Contact: React.FC = () => {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="Your full name"
+                      maxLength={120}
                       required
                     />
                   </div>
@@ -97,12 +114,34 @@ const Contact: React.FC = () => {
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="Your phone number"
+                      maxLength={32}
                       required
                     />
                   </div>
 
-                  <button type="submit" className="btn btn-primary">
-                    Send Message
+                  <div className="form-group">
+                    <label htmlFor="email">Email</label>
+                    <input type="email" id="email" name="email" value={formData.email}
+                      onChange={handleChange} placeholder="Your email address" maxLength={254} required />
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="service">Service (optional)</label>
+                    <input id="service" name="service" value={formData.service}
+                      onChange={handleChange} placeholder="Design service you're interested in" maxLength={120} />
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="budget">Budget (optional)</label>
+                    <input id="budget" name="budget" value={formData.budget}
+                      onChange={handleChange} placeholder="Your approximate budget" maxLength={120} />
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="message">Message (optional)</label>
+                    <textarea id="message" name="message" value={formData.message}
+                      onChange={handleChange} placeholder="Tell us about your project" maxLength={4000} rows={4} />
+                  </div>
+                  {error && <p role="alert">{error}</p>}
+                  <button type="submit" className="btn btn-primary" disabled={sending}>
+                    {sending ? "Sending…" : "Send Message"}
                   </button>
                 </form>
               )}
