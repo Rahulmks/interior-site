@@ -32,6 +32,14 @@ const Home: React.FC = () => {
 
       {/* Hero Section */}
       <section className="hero-section">
+        <picture className="hero-image">
+          <source media="(max-width: 767px)" srcSet="/portfolio/media-wall.jpg" />
+          <img
+            src="/portfolio/media-wall.jpg"
+            alt="Contemporary media wall with fluted wood panelling, illuminated shelving and marble finishes"
+            fetchPriority="high"
+          />
+        </picture>
         <div className="container">
           <div className="hero-content">
             <h1>Transform Your Space with {siteConfig.businessName}</h1>

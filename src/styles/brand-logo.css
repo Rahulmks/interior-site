@@ -1,0 +1,18 @@
+.brand-logo {
+  display: block;
+  width: 190px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.brand-logo--stacked {
+  width: 220px;
+  max-width: 100%;
+  filter: brightness(0) invert(1);
+}
+
+@media (max-width: 480px) {
+  .brand-logo--horizontal {
+    width: 160px;
+  }
+}

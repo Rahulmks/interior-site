@@ -6,6 +6,7 @@
 // ============================================
 
 import { Link } from "react-router-dom";
+import BrandLogo from "./BrandLogo";
 import { siteConfig } from "../constants/siteConfig";
 import "../styles/footer.css";
 
@@ -19,7 +20,9 @@ function Footer() {
         <div className="footer-grid">
           {/* Business Info */}
           <div className="footer-section">
-            <h3>{siteConfig.businessName}</h3>
+            <Link to="/" className="footer-logo" aria-label="Spaciq Interiors home">
+              <BrandLogo variant="stacked" />
+            </Link>
             <p>
               Transforming spaces with thoughtful interior design.
               Serving homes and offices across Chennai's IT corridor.

@@ -11,6 +11,7 @@ import { HelmetProvider } from "react-helmet-async";
 import App from "./App";
 import "./styles/global.css";
 import "./styles/components.css";
+import "./styles/responsive.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

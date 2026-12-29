@@ -1,69 +1,76 @@
-// ============================================
-// Projects Page - Spaciq Interiors
-// Displays a grid of completed project
-// placeholders.
-// ============================================
-
-import React from "react";
 import { Helmet } from "react-helmet-async";
+import "../styles/projects.css";
 
 interface Project {
-  id: number;
+  id: string;
   title: string;
-  location: string;
-  type: string;
+  category: string;
+  image: string;
+  imageAlt: string;
 }
 
 const projects: Project[] = [
-  { id: 1, title: "Modern 2BHK Apartment", location: "Kelambakkam", type: "Full Home" },
-  { id: 2, title: "Modular Kitchen Design", location: "Navalur", type: "Kitchen" },
-  { id: 3, title: "Premium 3BHK Villa", location: "Siruseri", type: "Full Home" },
-  { id: 4, title: "Compact Studio Makeover", location: "Sholinganallur", type: "Full Home" },
-  { id: 5, title: "Living Room Redesign", location: "Thoraipakkam", type: "Living Room" },
-  { id: 6, title: "Master Bedroom Suite", location: "Perungudi", type: "Bedroom" },
+  {
+    id: "media-wall",
+    title: "Illuminated Media Wall",
+    category: "TV Units",
+    image: "media-wall.jpg",
+    imageAlt: "Backlit marble-look TV panel with timber slats and integrated display cabinetry",
+  },
+  {
+    id: "display-shelving",
+    title: "Display Shelving & Storage",
+    category: "Storage & Shelving",
+    image: "display-shelving.jpg",
+    imageAlt: "Wooden corner display shelves above a glass-front storage cabinet",
+  },
+  {
+    id: "bedroom-wardrobe",
+    title: "Geometric Bedroom Wardrobe",
+    category: "Wardrobes",
+    image: "bedroom-wardrobe.jpg",
+    imageAlt: "Pink and white bedroom wardrobe with geometric gold detailing and overhead storage",
+  },
 ];
 
-const Projects: React.FC = () => {
+function Projects() {
   return (
     <>
       <Helmet>
-        <title>Interior Design Projects in OMR Chennai</title>
+        <title>Interior Design Projects | Spaciq Interiors</title>
         <meta
           name="description"
-          content="Browse our completed interior design projects across OMR Chennai — apartments, villas, kitchens, and more."
+          content="Explore Spaciq Interiors' wardrobe, storage, shelving and TV unit designs."
         />
       </Helmet>
 
-      {/* Page Header */}
       <header className="page-header">
         <div className="container">
           <h1>Our Work</h1>
-          <p>
-            A showcase of our recently completed interior design projects.
-          </p>
+          <p>Explore our collection of interior design projects.</p>
         </div>
       </header>
 
-      {/* Project Grid */}
-      <section className="section">
+      <section className="section" aria-label="Interior design projects">
         <div className="container">
           <div className="project-grid">
-            {projects.map((project) => (
-              <article key={project.id} className="project-card">
-                <div className="project-image-placeholder">
-                  Project Image Placeholder
-                </div>
-                <h3>{project.title}</h3>
-                <p>
-                  {project.location} &middot; {project.type}
-                </p>
-              </article>
-            ))}
+            {projects.map((project) => {
+              const imageUrl = `${import.meta.env.BASE_URL}portfolio/${project.image}`;
+              return (
+                <article key={project.id} className="project-card">
+                  <a className="project-image" href={imageUrl} target="_blank" rel="noreferrer" aria-label={`View full image of ${project.title}`}>
+                    <img src={imageUrl} alt={project.imageAlt} loading="lazy" decoding="async" />
+                  </a>
+                  <h3>{project.title}</h3>
+                  <p>{project.category}</p>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
     </>
   );
-};
+}
 
 export default Projects;
