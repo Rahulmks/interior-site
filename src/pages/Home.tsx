@@ -8,6 +8,7 @@ import React from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { siteConfig } from "../constants/siteConfig";
+import HeroScene from "../components/HeroScene";
 import "../styles/home.css";
 
 // Service items for the overview grid
@@ -49,7 +50,10 @@ const Home: React.FC = () => {
         onPointerMove={tilt}
         onPointerLeave={resetTilt}
       >
-        <div className="container hero-grid">
+        <div className="hero-scene hero-scene-wide" aria-hidden="true">
+          <HeroScene view="0 0 1600 900" fit="xMaxYMax meet" />
+        </div>
+        <div className="container">
           <div className="hero-content">
             <h1>Transform Your Space with {siteConfig.businessName}</h1>
             <p>
@@ -66,17 +70,9 @@ const Home: React.FC = () => {
               </Link>
             </div>
           </div>
-          <div className="hero-stage">
-            <figure className="hero-frame">
-              <img
-                src="/portfolio/media-wall.jpg"
-                alt="Contemporary media wall with fluted wood panelling, illuminated shelving and marble finishes"
-                width="738"
-                height="1255"
-                fetchPriority="high"
-              />
-            </figure>
-          </div>
+        </div>
+        <div className="hero-scene hero-scene-compact" aria-hidden="true">
+          <HeroScene view="830 180 750 720" fit="xMidYMax meet" />
         </div>
       </section>
 
