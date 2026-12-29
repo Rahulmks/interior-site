@@ -200,3 +200,120 @@
     transition: none;
   }
 }
+
+/* Keep the mobile menu within the visible viewport, including on rotation. */
+.nav-mobile {
+  position: absolute;
+  top: 100%;
+  bottom: auto;
+  left: 0;
+  right: 0;
+  max-height: calc(100vh - var(--header-height));
+  max-height: calc(100dvh - var(--header-height));
+  overscroll-behavior: contain;
+  box-shadow: 0 12px 24px rgba(11, 43, 42, 0.12);
+}
+
+@media (min-width: 1024px) {
+  .nav-mobile.open {
+    display: none;
+  }
+}
+
+/* Preserve the gallery's full-width final image on larger screens. */
+.project-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 768px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-height: 64px;
+  }
+
+  .container {
+    padding-inline: clamp(16px, 5vw, 24px);
+  }
+
+  .hero-section::after,
+  .page-header::after {
+    inset: 8px;
+  }
+
+  .hero-section > .container {
+    padding-top: 36px;
+    padding-bottom: 8px;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2.15rem, 8.5vw, 3.5rem);
+    margin-bottom: 14px;
+  }
+
+  .hero-content p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .hero-actions {
+    max-width: none;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .hero-scene-compact {
+    height: clamp(240px, 70vw, 440px);
+  }
+
+  .services-overview .service-card,
+  .pricing-card {
+    padding: 24px 20px;
+  }
+
+  .step-card,
+  .step-card:hover {
+    padding: 0;
+    gap: 16px;
+  }
+
+  .steps-list::before {
+    left: 20px;
+  }
+
+  .project-card:nth-child(2) {
+    margin-top: 0;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 16px;
+  }
+
+  .contact-details li {
+    align-items: flex-start;
+    gap: 4px 12px;
+  }
+}
+
+@media (max-width: 479px) {
+  .hero-actions {
+    flex-direction: column;
+    max-width: 320px;
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

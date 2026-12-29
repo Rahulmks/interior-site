@@ -5,7 +5,7 @@
 // for active link highlighting.
 // ============================================
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import BrandLogo from "./BrandLogo";
 import "../styles/header.css";
@@ -25,6 +25,22 @@ function Header() {
 
   const toggleMenu = () => setMenuOpen((prev) => !prev);
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const handleResize = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    desktop.addEventListener("change", handleResize);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      desktop.removeEventListener("change", handleResize);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   return (
     <header className="header">
@@ -57,6 +73,7 @@ function Header() {
           onClick={toggleMenu}
           aria-label="Toggle navigation menu"
           aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
         >
           <span />
           <span />
@@ -66,6 +83,7 @@ function Header() {
 
       {/* Mobile Navigation Overlay */}
       <nav
+        id="mobile-navigation"
         className={`nav-mobile ${menuOpen ? "open" : ""}`}
         aria-label="Mobile navigation"
       >
