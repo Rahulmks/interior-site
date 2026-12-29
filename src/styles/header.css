@@ -26,26 +26,15 @@
 
 /* ------- Logo ------- */
 .header-logo {
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--color-primary);
-  letter-spacing: -0.03em;
+  display: inline-flex;
+  align-items: center;
+  color: #171715;
   transition: opacity var(--transition);
 }
 
 .header-logo:hover {
   opacity: 0.7;
-  color: var(--color-primary);
-}
-
-.header-logo span {
-  color: var(--color-secondary);
-}
-
-@media (min-width: 768px) {
-  .header-logo {
-    font-size: 20px;
-  }
+  color: #171715;
 }
 
 /* ------- Desktop Navigation ------- */
@@ -75,7 +64,7 @@
   font-weight: 600;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .nav-desktop {
     display: flex;
   }
@@ -124,7 +113,7 @@
   transform: rotate(-45deg) translate(5px, -5px);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .hamburger {
     display: none;
   }

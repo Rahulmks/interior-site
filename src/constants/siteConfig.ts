@@ -16,12 +16,12 @@ export interface SiteConfig {
 export const siteConfig: SiteConfig = {
   businessName: "Spaciq Interiors",
 
-  phoneNumber: "+91XXXXXXXXXX",
+  phoneNumber: "+919566388901",
 
   whatsappLink:
-    "https://wa.me/91XXXXXXXXXX?text=Hi%20Spaciq%20Interiors",
+    "https://wa.me/919566388901?text=Hi%20Spaciq%20Interiors",
 
-  email: "info@spaciqinteriors.com",
+  email: "spaciqinteriors@gmail.com",
 
   serviceAreas: [
     "Kelambakkam",

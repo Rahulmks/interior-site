@@ -34,6 +34,17 @@
 }
 
 /* ------- Footer Sections ------- */
+.footer-section .footer-logo {
+  display: inline-flex;
+  color: var(--color-white);
+  margin-bottom: 22px;
+}
+
+.footer-section .footer-logo:hover {
+  color: var(--color-white);
+  opacity: 0.8;
+}
+
 .footer-section h3 {
   font-size: 13px;
   font-weight: 600;

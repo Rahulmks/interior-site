@@ -7,13 +7,13 @@
 
 import { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
+import BrandLogo from "./BrandLogo";
 import "../styles/header.css";
 
 // Navigation items used by both desktop and mobile menus
 const navLinks = [
   { to: "/", label: "Home" },
   { to: "/services", label: "Services" },
-  { to: "/pricing", label: "Pricing" },
   { to: "/how-it-works", label: "How It Works" },
   { to: "/projects", label: "Projects" },
   { to: "/about", label: "About" },
@@ -31,7 +31,7 @@ function Header() {
       <div className="container header-inner">
         {/* Logo */}
         <Link to="/" className="header-logo" onClick={closeMenu}>
-          SPACIQ <span>INTERIORS</span>
+          <BrandLogo />
         </Link>
 
         {/* Desktop Navigation */}

@@ -8,6 +8,7 @@ import React from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { siteConfig } from "../constants/siteConfig";
+import HeroScene from "../components/HeroScene";
 import "../styles/home.css";
 
 // Service items for the overview grid
@@ -18,6 +19,19 @@ const services = [
   { title: "Living Room Interiors", description: "TV units, feature walls, false ceilings, and thoughtfully designed spaces for gathering and relaxation." },
   { title: "Office Interiors", description: "Functional and inspiring workspaces designed to support productivity, collaboration, and growth." },
 ];
+
+// Mouse position (-0.5 to 0.5) drives the hero's 3D tilt
+function tilt(e: React.PointerEvent<HTMLElement>) {
+  if (e.pointerType !== "mouse") return;
+  const box = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--mx", String((e.clientX - box.left) / box.width - 0.5));
+  e.currentTarget.style.setProperty("--my", String((e.clientY - box.top) / box.height - 0.5));
+}
+
+function resetTilt(e: React.PointerEvent<HTMLElement>) {
+  e.currentTarget.style.removeProperty("--mx");
+  e.currentTarget.style.removeProperty("--my");
+}
 
 const Home: React.FC = () => {
   return (
@@ -31,7 +45,14 @@ const Home: React.FC = () => {
       </Helmet>
 
       {/* Hero Section */}
-      <section className="hero-section">
+      <section
+        className="hero-section"
+        onPointerMove={tilt}
+        onPointerLeave={resetTilt}
+      >
+        <div className="hero-scene hero-scene-wide" aria-hidden="true">
+          <HeroScene view="0 0 1600 900" fit="xMaxYMax meet" />
+        </div>
         <div className="container">
           <div className="hero-content">
             <h1>Transform Your Space with {siteConfig.businessName}</h1>
@@ -49,6 +70,9 @@ const Home: React.FC = () => {
               </Link>
             </div>
           </div>
+        </div>
+        <div className="hero-scene hero-scene-compact" aria-hidden="true">
+          <HeroScene view="830 180 750 720" fit="xMidYMax meet" />
         </div>
       </section>
 
