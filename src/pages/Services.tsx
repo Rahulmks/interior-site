@@ -5,6 +5,7 @@
 
 import React from "react";
 import { Helmet } from "react-helmet-async";
+import ArchPhoto from "../components/ArchPhoto";
 
 interface Service {
   title: string;
@@ -31,7 +32,7 @@ const Services: React.FC = () => {
       </Helmet>
 
       {/* Page Header */}
-      <header className="page-header">
+      <header className="page-header has-photo">
         <div className="container">
           <h1>Our Services</h1>
           <p>
@@ -39,6 +40,7 @@ const Services: React.FC = () => {
             lifestyle, and budget.
           </p>
         </div>
+        <ArchPhoto image="media-wall" />
       </header>
 
       {/* Services Grid */}

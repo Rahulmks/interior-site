@@ -6,6 +6,7 @@
 
 import React from "react";
 import { Helmet } from "react-helmet-async";
+import ArchPhoto from "../components/ArchPhoto";
 
 interface Step {
   step: number;
@@ -33,13 +34,14 @@ const HowItWorks: React.FC = () => {
       </Helmet>
 
       {/* Page Header */}
-      <header className="page-header">
+      <header className="page-header has-photo">
         <div className="container">
           <h1>How It Works</h1>
           <p>
             Our simple 5-step process makes interior design hassle-free.
           </p>
         </div>
+        <ArchPhoto image="display-shelving" />
       </header>
 
       {/* Steps */}

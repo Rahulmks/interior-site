@@ -6,6 +6,7 @@
 
 import React, { useState } from "react";
 import { Helmet } from "react-helmet-async";
+import ArchPhoto from "../components/ArchPhoto";
 import { siteConfig } from "../constants/siteConfig";
 
 interface ContactFormData {
@@ -65,7 +66,7 @@ const Contact: React.FC = () => {
       </Helmet>
 
       {/* Page Header */}
-      <header className="page-header">
+      <header className="page-header has-photo">
         <div className="container">
           <h1>Contact Us</h1>
           <p>
@@ -73,6 +74,7 @@ const Contact: React.FC = () => {
             from you.
           </p>
         </div>
+        <ArchPhoto image="media-wall" />
       </header>
 
       {/* Contact Content */}

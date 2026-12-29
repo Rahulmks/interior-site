@@ -5,6 +5,7 @@
 
 import React from "react";
 import { Helmet } from "react-helmet-async";
+import ArchPhoto from "../components/ArchPhoto";
 import { siteConfig } from "../constants/siteConfig";
 
 const About: React.FC = () => {
@@ -19,11 +20,12 @@ const About: React.FC = () => {
       </Helmet>
 
       {/* Page Header */}
-      <header className="page-header">
+      <header className="page-header has-photo">
         <div className="container">
           <h1>About {siteConfig.businessName}</h1>
           <p>Designing spaces that inspire everyday living.</p>
         </div>
+        <ArchPhoto image="bedroom-wardrobe" />
       </header>
 
       {/* Our Story */}
